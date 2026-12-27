@@ -65,10 +65,10 @@ seed → crawl → enrich → build-features → train → evaluate/explain
 - Data Dragon cache at `data/ddragon/`
 - Model artifacts at `data/models/`
 
-## Critical Constraints
-- **No target leakage**: Features must be pre-game knowable only. Never use in-game stats (gold, kills, first blood) as model inputs. Post-game stats stored in `participants` are for validation only.
+## Constraints
+- **No target leakage**: Post-game stats (gold, kills, first blood) stored in `participants` are for validation only.
 - **Patch segmentation**: Champion balance shifts between patches. Train on current patch ±1.
-- **Rate limits**: Personal API key = 20 req/1s, 100 req/2min. The client.py rate limiter handles this; never bypass it.
+- **Rate limits**: Personal API key = 20 req/1s, 100 req/2min. The client.py rate limiter handles this.
 - **Riot API routing**: Summoner/League/Mastery use regional URLs (na1, euw1). Match-V5 uses routing URLs (americas, europe, asia).
 
 ## Feature Taxonomy (~160 features)
